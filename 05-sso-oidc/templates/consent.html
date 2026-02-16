@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSO — Already Signed In</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background: #f5f5f5;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .idp-badge {
+            background: #e8f0fe;
+            color: #1a73e8;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .sso-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-bottom: 20px;
+            margin-left: 8px;
+        }
+        h2 { margin-top: 0; color: #333; }
+        .app-name { color: #1a73e8; font-weight: bold; }
+        .user-info { background: #f8f9fa; padding: 10px 15px; border-radius: 4px; margin: 15px 0; }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .allow { background: #1a73e8; color: white; }
+        .allow:hover { background: #1557b0; }
+        .deny { background: #f1f3f4; color: #333; }
+        .deny:hover { background: #e0e0e0; }
+        .educational {
+            background: #d4edda;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-top: 20px;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="idp-badge">Identity Provider</div>
+        <div class="sso-badge">SSO Active</div>
+
+        <h2>You're already signed in!</h2>
+
+        <div class="user-info">
+            Signed in as <strong>{{ username }}</strong> ({{ email }})
+        </div>
+
+        <p>
+            <span class="app-name">{{ client_name }}</span> wants to access your account
+            with these permissions:
+        </p>
+        <ul>
+            {% for scope in scopes %}
+            <li>{{ scope }}</li>
+            {% endfor %}
+        </ul>
+
+        <form method="POST" action="/authorize/consent">
+            <input type="hidden" name="client_id" value="{{ client_id }}">
+            <input type="hidden" name="redirect_uri" value="{{ redirect_uri }}">
+            <input type="hidden" name="scope" value="{{ scope_str }}">
+            <input type="hidden" name="state" value="{{ state }}">
+            <input type="hidden" name="nonce" value="{{ nonce }}">
+            <input type="hidden" name="username" value="{{ username }}">
+
+            <button type="submit" class="allow" name="action" value="allow">Allow</button>
+            <button type="submit" class="deny" name="action" value="deny">Deny</button>
+        </form>
+
+        <div class="educational">
+            <strong>This is SSO in action!</strong> You signed in once at the Identity Provider,
+            and now a different application can access your account without asking for your
+            password again. The IdP remembers your session.
+        </div>
+    </div>
+</body>
+</html>
