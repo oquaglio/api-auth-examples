@@ -35,7 +35,8 @@ The key insight: after login, the password is never sent again. The token acts a
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 python server.py              # Terminal 1
 python client.py              # Terminal 2 — full lifecycle demo
 python revocation_demo.py     # See instant token revocation in action

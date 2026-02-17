@@ -61,7 +61,8 @@ Step 5 is the key difference from bearer tokens: **no database lookup needed**.
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 
 # Symmetric signing (HS256) — shared secret
 python server.py              # Terminal 1 (port 8003)

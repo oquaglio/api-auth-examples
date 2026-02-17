@@ -40,7 +40,8 @@ Example: You want a photo-printing service to access your Google Photos. Without
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 
 # Start both servers (auth + resource)
 python run_servers.py             # Terminal 1

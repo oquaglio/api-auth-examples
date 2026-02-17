@@ -28,7 +28,8 @@ If credentials are wrong, the server returns `401 Unauthorized` with a `WWW-Auth
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
+uv venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 python server.py          # Terminal 1
 python client.py          # Terminal 2
 python decode_demo.py     # See why Base64 != encryption
