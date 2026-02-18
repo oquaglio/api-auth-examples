@@ -61,20 +61,19 @@ Step 5 is the key difference from bearer tokens: **no database lookup needed**.
 ## Quick Start
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -r requirements.txt
+uv sync
 
 # Symmetric signing (HS256) — shared secret
-python server.py              # Terminal 1 (port 8003)
-python client.py              # Terminal 2
+uv run python server.py              # Terminal 1 (port 8003)
+uv run python client.py              # Terminal 2
 
 # Asymmetric signing (RS256) — key pair
-python server_asymmetric.py   # Terminal 1 (port 8004)
+uv run python server_asymmetric.py   # Terminal 1 (port 8004)
 
 # Educational demos (run while server.py is running)
-python decode_demo.py         # Prove JWTs are NOT encrypted
-python expiry_demo.py         # Watch a token expire in real-time
-python tamper_demo.py         # Try to forge a token (and fail)
+uv run python decode_demo.py         # Prove JWTs are NOT encrypted
+uv run python expiry_demo.py         # Watch a token expire in real-time
+uv run python tamper_demo.py         # Try to forge a token (and fail)
 ```
 
 ## Test Users

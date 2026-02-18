@@ -1,0 +1,39 @@
+[project]
+name = "http-basic-auth-demo"
+version = "0.1.0"
+description = "HTTP Basic Authentication demo with FastAPI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" } # or whatever you prefer
+authors = [{ name = "Otto", email = "your@email.com" }]
+keywords = ["fastapi", "authentication", "http-basic"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "fastapi==0.115.4",          # latest patch in 0.115 series (or bump to 0.116+)
+    "uvicorn[standard]==0.32.0", # latest stable
+    "httpx==0.27.2",
+    "passlib[bcrypt]==1.7.4",
+    # Use a compatible bcrypt version that works with passlib 1.7.4
+    "bcrypt==3.2.2", # ← this fixes the __about__ error
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "pytest-cov>=5.0",
+]
+
+[tool.uv]
+# Controls whether bytecode (.pyc) files are generated during installation
+compile-bytecode = false
+# Common useful settings (optional but recommended)
+resolution = "highest"    # prefer newest compatible versions
+cache-dir = "~/.cache/uv" # global cache for speed

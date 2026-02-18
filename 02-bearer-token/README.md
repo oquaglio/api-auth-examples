@@ -35,11 +35,10 @@ The key insight: after login, the password is never sent again. The token acts a
 ## Quick Start
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -r requirements.txt
-python server.py              # Terminal 1
-python client.py              # Terminal 2 — full lifecycle demo
-python revocation_demo.py     # See instant token revocation in action
+uv sync
+uv run python server.py              # Terminal 1
+uv run python client.py              # Terminal 2 — full lifecycle demo
+uv run python revocation_demo.py     # See instant token revocation in action
 ```
 
 Interactive Swagger UI: http://localhost:8002/docs

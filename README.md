@@ -36,11 +36,9 @@ Each demo is self-contained. Pick any one and run:
 
 ```bash
 cd 01-http-basic-auth/             # or any demo folder
-uv venv                            # create a virtual environment
-source .venv/bin/activate          # activate it
-uv pip install -r requirements.txt
-python server.py                    # Terminal 1: start the server
-python client.py                    # Terminal 2: run the demo client
+uv sync                            # create venv + install deps
+uv run python server.py            # Terminal 1: start the server
+uv run python client.py            # Terminal 2: run the demo client
 ```
 
 Every server also has interactive API docs at `http://localhost:<port>/docs` (Swagger UI).

@@ -40,16 +40,15 @@ Example: You want a photo-printing service to access your Google Photos. Without
 ## Quick Start
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -r requirements.txt
+uv sync
 
 # Start both servers (auth + resource)
-python run_servers.py             # Terminal 1
+uv run python run_servers.py             # Terminal 1
 
 # Then run any demo in another terminal:
-python client_credentials_demo.py # Simplest: machine-to-machine
-python auth_code_flow_demo.py     # Most common: browser-based login
-python password_grant_demo.py     # Deprecated: direct credentials
+uv run python client_credentials_demo.py # Simplest: machine-to-machine
+uv run python auth_code_flow_demo.py     # Most common: browser-based login
+uv run python password_grant_demo.py     # Deprecated: direct credentials
 ```
 
 Swagger UI:

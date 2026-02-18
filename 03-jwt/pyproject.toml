@@ -1,0 +1,15 @@
+[project]
+name = "jwt-auth-demo"
+version = "0.1.0"
+description = "JSON Web Token (JWT) Authentication demo"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi==0.115.4",          # latest patch in 0.115 series (or bump to 0.116+)
+    "uvicorn[standard]==0.32.0", # latest stable
+    "httpx==0.27.2",
+    "PyJWT==2.9.0",
+    "cryptography==43.0.1",
+    "passlib[bcrypt]==1.7.4",
+    "bcrypt==3.2.2",             # ← this fixes the __about__ error
+    "python-multipart==0.0.9",
+]

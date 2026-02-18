@@ -28,11 +28,10 @@ If credentials are wrong, the server returns `401 Unauthorized` with a `WWW-Auth
 ## Quick Start
 
 ```bash
-uv venv && source .venv/bin/activate
-uv pip install -r requirements.txt
-python server.py          # Terminal 1
-python client.py          # Terminal 2
-python decode_demo.py     # See why Base64 != encryption
+uv sync
+uv run python server.py          # Terminal 1
+uv run python client.py          # Terminal 2
+uv run python decode_demo.py     # See why Base64 != encryption
 ```
 
 Interactive Swagger UI: http://localhost:8001/docs
