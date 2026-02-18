@@ -84,7 +84,7 @@ def validate_jwt(
 
 
 @app.post("/login")
-def login(username: str, password: str, expiry_minutes: int = DEFAULT_EXPIRY_MINUTES):
+def login(username: str, password: str, expiry_minutes: float = DEFAULT_EXPIRY_MINUTES):
     """
     Authenticate and receive a JWT.
 
